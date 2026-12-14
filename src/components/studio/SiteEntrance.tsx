@@ -93,8 +93,8 @@ function Preloader({ onFinish }: { onFinish: () => void }) {
 }
 
 export function SiteEntrance({ children }: { children: ReactNode }) {
-  const [visible, setVisible] = useState(true);
-  const [blocked, setBlocked] = useState(true);
+  const [visible, setVisible] = useState(() => !/^\/motion(?:\/|$)/.test(window.location.pathname));
+  const [blocked, setBlocked] = useState(visible);
   const content = useRef<HTMLDivElement>(null);
   const finish = useCallback(() => setVisible(false), []);
   useEffect(() => {

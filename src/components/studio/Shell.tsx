@@ -8,7 +8,8 @@ import { ProjectArt } from "./ProjectArt";
 import { featuredProjects } from "@/data/projects.data";
 const links = [
   { href: "/", label: "Home" },
-  { href: "/work", label: "The work" },
+  { href: "/work", label: "Software" },
+  { href: "/motion", label: "Motion" },
   { href: "/about", label: "The person" },
   { href: "/lab", label: "The lab" },
   { href: "/contact", label: "Let’s talk" },
@@ -89,6 +90,7 @@ export function Footer({ inert = false }: { inert?: boolean }) {
         >
           LinkedIn ↗
         </a>
+        <Link href="/motion">Motion ↗</Link>
         <Link href="/resume">Résumé ↗</Link>
       </div>
       <button
@@ -124,7 +126,10 @@ export function Shell({ children }: { children: ReactNode }) {
   useEffect(() => {
     setOpen(false);
     if (!window.location.hash) window.scrollTo({ top: 0, behavior: "instant" });
-    document.title = "Taha Sohail";
+    const film = location.match(/^\/motion\/([a-z]+)$/)?.[1];
+    const name = film === "bend" ? "BEND" : film && film[0].toUpperCase() + film.slice(1);
+    document.title = location.startsWith("/motion") ? (name ? name + " — " : "") + "Motion design — Taha Sohail" : "Taha Sohail";
+    document.querySelector('link[rel="canonical"]')?.setAttribute("href", "https://www.tahasohail.me" + location);
   }, [location]);
   useEffect(() => {
     if (!open) return;
@@ -192,7 +197,10 @@ export function Shell({ children }: { children: ReactNode }) {
           TS<span>↗</span>
         </Link>
         <div className="nav-actions">
-          <Link href="/contact" className="nav-contact" inert={open}>
+          <Link href="/motion" className="nav-films" inert={open}>
+            <Play size={13} fill="currentColor" /> MOTION
+          </Link>
+          <Link href={location.startsWith("/motion") ? "/contact?project=motion" : "/contact"} className="nav-contact" inert={open}>
             LET’S TALK <ArrowUpRight size={17} />
           </Link>
           <button
@@ -252,11 +260,11 @@ export function Shell({ children }: { children: ReactNode }) {
             <div className="menu-link-list">
               {links.map((l, i) => (
                 <Link
-                  href={l.href}
+                  href={l.href === "/contact" && location.startsWith("/motion") ? "/contact?project=motion" : l.href}
                   key={l.href}
                   aria-current={
                     location === l.href ||
-                    (l.href === "/work" && location.startsWith("/work/"))
+                    (l.href !== "/" && location.startsWith(l.href + "/"))
                       ? "page"
                       : undefined
                   }

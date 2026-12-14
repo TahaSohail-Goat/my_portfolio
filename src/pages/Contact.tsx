@@ -4,6 +4,7 @@ import { Reveal } from "@/components/studio/Motion";
 const email = "tahasohail85@gmail.com";
 const services = [
   "Web development",
+  "Motion graphics",
   "MERN stack",
   "C++ programming",
   "Python & ML",
@@ -12,7 +13,7 @@ const services = [
 export default function Contact() {
   const [copied, setCopied] = useState(false),
     [copyError, setCopyError] = useState(false),
-    [interest, setInterest] = useState(services[0]),
+    [interest, setInterest] = useState(() => new URLSearchParams(window.location.search).get("project") === "motion" ? "Motion graphics" : services[0]),
     [draft, setDraft] = useState<{
       href: string;
       name: string;
@@ -88,9 +89,7 @@ export default function Contact() {
             <em>or just a hello.</em>
           </h2>
           <p>
-            I work across systems programming, full-stack development, and
-            Python. Tell me what you have in mind, and let’s figure out the next
-            step.
+            I build software and create product films. Tell me what you’re working on and what you’d like people to see.
           </p>
           <div className="contact-email-row">
             <a href={`mailto:${email}`}>
@@ -183,7 +182,7 @@ export default function Contact() {
                 rows={5}
                 required
                 maxLength={3000}
-                placeholder="The idea, the challenge, the beautiful possibility…"
+                placeholder={interest === "Motion graphics" ? "What’s the product, where will the film run, and when do you need it?" : "What are you building and how can I help?"}
               />
             </label>
             <button type="submit" className="prepare-button">

@@ -106,12 +106,12 @@ function Hero() {
           </h1>
           <div className="performance-description">
             <p>
-              Building thoughtful systems.
+              Software engineer & creative developer.
               <br />
-              Chasing extraordinary experiences.
+              I build apps and animate products.
             </p>
             <Link href="/work" className="performance-button">
-              EXPLORE THE WORK <ArrowUpRight size={18} />
+              SOFTWARE PROJECTS <ArrowUpRight size={18} />
             </Link>
           </div>
         </motion.div>

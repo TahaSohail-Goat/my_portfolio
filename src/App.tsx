@@ -4,6 +4,7 @@ import { MotionProvider } from "@/components/studio/Motion";
 import { Shell } from "@/components/studio/Shell";
 import { SiteEntrance } from "@/components/studio/SiteEntrance";
 import Home from "@/pages/Home";
+const Films = lazy(() => import("@/pages/Films"));
 const Work = lazy(() => import("@/pages/Work"));
 const ProjectDetail = lazy(() => import("@/pages/ProjectDetail"));
 const About = lazy(() => import("@/pages/About"));
@@ -27,6 +28,8 @@ export default function App() {
             >
               <Switch>
                 <Route path="/" component={Home} />
+                <Route path="/motion"><Films /></Route>
+                <Route path="/motion/:id">{({ id }) => <Films id={id} />}</Route>
                 <Route path="/work" component={Work} />
                 <Route path="/work/:id">
                   {(params) => <ProjectDetail id={params.id} />}
